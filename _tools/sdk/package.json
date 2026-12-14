@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@cloudbase/js-sdk": "^3.11.3"
+  }
+}

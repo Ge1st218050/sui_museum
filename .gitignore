@@ -1,0 +1,16 @@
+# 发布用的暂存目录（上传静态托管前由根目录复制过去）
+deploy/
+
+# 打包依赖
+node_modules/
+
+# 原图与预览拼图：只在策展人本机，协作者不需要
+_src/
+_preview/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

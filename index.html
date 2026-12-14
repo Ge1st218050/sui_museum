@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隋哥 · 赛博纪念馆</title>
+<link rel="stylesheet" href="styles.css?v=20261214-3">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-scan" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#hero"><span class="brand-mark">◈</span><span class="brand-text">SUI·GE<em>MEMORIAL</em></span></a>
+  <nav class="nav-links">
+    <a href="#identity">身份</a>
+    <a href="#hall">展厅</a>
+    <a href="#quotes">语录</a>
+    <a href="#haos">豪点</a>
+    <a href="#epilogue">尾厅</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="btn-mask" class="btn btn-ghost" title="给其他群友的头像和昵称打码">路人打码：开</button>
+    <button id="btn-upload" class="btn">＋ 上传展品</button>
+    <button id="btn-upload-pages" class="btn btn-ghost" title="多张图合成一件展品，展厅里可以翻页">＋ 多图翻页</button>
+    <button id="btn-submit" class="btn btn-primary" title="把展品发布到全馆，所有打开网站的人都能看到">☁ 投稿到全馆</button>
+    <button id="btn-edit" class="btn btn-ghost">✎ 编辑模式</button>
+    <div class="menu">
+      <button id="btn-more" class="btn btn-ghost" aria-haspopup="true" aria-expanded="false">⋯</button>
+      <div class="menu-panel" id="more-menu" hidden>
+        <button data-act="export-json">导出备份（JSON）</button>
+        <button data-act="import-json">导入备份</button>
+        <button data-act="export-html">导出单文件网页</button>
+        <button data-act="reset" class="danger">恢复默认展品</button>
+      </div>
+    </div>
+  </div>
+</header>
+<input type="file" id="file-upload" accept="image/*" multiple hidden>
+<input type="file" id="file-upload-pages" accept="image/*" multiple hidden>
+<input type="file" id="file-import" accept="application/json" hidden>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">CYBER MEMORIAL · 群聊人类学展厅</p>
+      <h1 class="glitch" id="hero-title" data-text="隋哥 · 赛博纪念馆">隋哥 · 赛博纪念馆</h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="stats" id="stats" data-dynamic></div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#hall">进入展厅</a>
+        <button class="btn btn-ghost" id="btn-random">🎲 随机抽一件</button>
+      </div>
+    </div>
+    <div class="hero-hint">向下滚动 ↓</div>
+  </section>
+
+  <section id="identity" class="section">
+    <div class="section-head">
+      <h2><span class="sec-no">01</span>身份鉴定</h2>
+      <p>同一个人，多个 ID，多张头像。馆方逐一比对过头像与昵称，确认下列身份均为同一人。</p>
+    </div>
+    <div class="identity-grid" id="identity-grid" data-dynamic></div>
+  </section>
+
+  <section id="hall" class="section">
+    <div class="section-head">
+      <h2><span class="sec-no">02</span>主展厅</h2>
+      <p>每件展品都是一张群聊截图。绿色框是隋哥本人的发言；点手机看原图，点特写看细节。</p>
+    </div>
+    <div class="filters" id="filters" data-dynamic></div>
+    <div class="hall-grid" id="hall-grid" data-dynamic></div>
+  </section>
+
+  <section id="quotes" class="section">
+    <div class="section-head">
+      <h2><span class="sec-no">03</span>语录墙</h2>
+      <p>点任意一句，跳到对应展品。</p>
+    </div>
+    <div class="marquee" id="quotes-wall" data-dynamic></div>
+  </section>
+
+  <section id="haos" class="section">
+    <div class="section-head">
+      <h2><span class="sec-no">04</span>豪点统计</h2>
+      <p>在截图上点一下，就能标一个「这里是豪点」，再给它打 0–5 星。标注和评分全馆共享：别人标的、打的分，你这边也能看到，统计按所有人的打分算。</p>
+      <div class="cloud-bar off" id="cloud-bar"><span class="cloud-dot" aria-hidden="true"></span><span id="cloud-status">正在连接共享评分…</span><button type="button" class="btn btn-mini btn-ghost" id="cloud-refresh">↻ 刷新</button></div>
+    </div>
+    <div class="hao-stats" id="hao-stats" data-dynamic></div>
+  </section>
+
+  <section id="epilogue" class="section">
+    <div class="section-head">
+      <h2><span class="sec-no">05</span>尾厅</h2>
+    </div>
+    <div class="epilogue" id="epilogue-body" data-dynamic></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p id="footer-note"></p>
+</footer>
+
+<div class="modal" id="lightbox" hidden>
+  <div class="lb">
+    <div class="lb-stage" id="lb-stage">
+      <div class="lb-canvas-wrap" id="lb-wrap">
+        <canvas id="lb-canvas"></canvas>
+        <div class="focus-frame" id="lb-focus"></div>
+        <div class="hao-pins" id="lb-haos"></div>
+      </div>
+      <div class="lb-tip" id="lb-tip">滚轮缩放 · 拖动平移 · 双击复位</div>
+    </div>
+    <aside class="lb-side">
+      <div class="lb-head">
+        <span class="ex-no" id="lb-no"></span>
+        <button class="icon-btn" id="lb-close" aria-label="关闭">✕</button>
+      </div>
+      <h3 id="lb-title"></h3>
+      <blockquote class="ex-quote" id="lb-quote"></blockquote>
+      <p class="ex-note" id="lb-note"></p>
+      <div class="lb-meta" id="lb-meta"></div>
+      <div class="lb-tools">
+        <button class="btn btn-ghost" id="lb-zoom-out" aria-label="缩小">－</button>
+        <span id="lb-zoom">100%</span>
+        <button class="btn btn-ghost" id="lb-zoom-in" aria-label="放大">＋</button>
+        <button class="btn btn-ghost" id="lb-reset">复位</button>
+      </div>
+      <div class="lb-pages" id="lb-pages" hidden>
+        <button class="btn btn-ghost" id="lb-page-prev">‹ 上一页</button>
+        <span id="lb-page-num">第 1 / 1 页</span>
+        <button class="btn btn-ghost" id="lb-page-next">下一页 ›</button>
+      </div>
+      <div class="lb-nav">
+        <button class="btn" id="lb-prev">← 上一件</button>
+        <button class="btn" id="lb-next">下一件 →</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="editor" hidden>
+  <div class="ed">
+    <div class="ed-left">
+      <div class="ed-toolbar">
+        <button class="btn btn-ghost on" id="ed-mode-focus">框选隋哥发言</button>
+        <button class="btn btn-ghost" id="ed-mode-mask">添加打码框</button>
+        <button class="btn btn-ghost" id="ed-mode-hao" title="在图上点一下，标一个豪点">标记豪点</button>
+        <button class="btn btn-ghost" id="ed-mode-pan" title="只滚动图片，不画框">浏览</button>
+        <button class="btn btn-ghost" id="ed-replace">更换图片</button>
+        <span class="ed-pages">
+          <button class="btn btn-ghost" id="ed-page-prev" title="上一页">‹</button>
+          <span id="ed-page-num">1 / 1</span>
+          <button class="btn btn-ghost" id="ed-page-next" title="下一页">›</button>
+          <button class="btn btn-ghost" id="ed-page-add" title="给这件展品再加一张或几张图">＋ 加页</button>
+          <button class="btn btn-ghost btn-danger" id="ed-page-del" title="删除当前这一页">删本页</button>
+        </span>
+        <span class="ed-zoom">
+          <button class="btn btn-ghost" id="ed-zoom-out" title="缩小">－</button>
+          <button class="btn btn-ghost" id="ed-zoom" title="点击恢复 100%">100%</button>
+          <button class="btn btn-ghost" id="ed-zoom-in" title="放大">＋</button>
+          <button class="btn btn-ghost" id="ed-zoom-fit" title="铺满编辑区宽度">适应宽度</button>
+        </span>
+        <span class="ed-hint" id="ed-hint">在图上拖动，框出隋哥的那条发言（Ctrl + 滚轮缩放）</span>
+      </div>
+      <div class="ed-scroll" id="ed-scroll">
+        <div class="ed-stage" id="ed-stage">
+          <img id="ed-img" alt="展品原图">
+          <div class="ed-rect ed-focus" id="ed-focus"></div>
+          <div id="ed-masks"></div>
+          <div id="ed-haos"></div>
+        </div>
+      </div>
+    </div>
+    <form class="ed-right" id="ed-form">
+      <h3 id="ed-heading">编辑展品</h3>
+      <label>标题<input name="title" required placeholder="例如：《谁能绷住》"></label>
+      <label>原话（多句用 / 分隔）<textarea name="quote" rows="3" placeholder="照抄截图里的原话"></textarea></label>
+      <label>身份<select name="identity" id="ed-identity"></select></label>
+      <label>群名<input name="group" placeholder="截图里的群名，看不清就留空"></label>
+      <label>展签解读<textarea name="note" rows="4" placeholder="策展人的吐槽"></textarea></label>
+      <label>标签（逗号分隔）<input name="tags" placeholder="例如：南航, 佛系"></label>
+      <div class="ed-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn btn-ghost" id="ed-cancel">取消</button>
+        <button type="button" class="btn btn-danger" id="ed-delete">删除展品</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="id-editor" hidden>
+  <form class="idform" id="id-form">
+    <h3 id="id-heading">编辑身份</h3>
+    <div class="idform-avatar">
+      <img id="id-avatar-preview" alt="头像预览">
+      <div>
+        <button type="button" class="btn btn-ghost" id="id-avatar-btn">上传头像</button>
+        <input type="file" id="id-avatar-file" accept="image/*" hidden>
+        <p class="idform-tip">也可以从截图里裁一块头像上传。</p>
+      </div>
+    </div>
+    <label>ID 名称<input name="name" required></label>
+    <label>简称<input name="short" placeholder="展签上显示的短名"></label>
+    <label>头像时期<input name="era" placeholder="例如：早期头像 · 蓝发"></label>
+    <label>说明<textarea name="desc" rows="3"></textarea></label>
+    <div class="ed-actions">
+      <button type="submit" class="btn btn-primary">保存</button>
+      <button type="button" class="btn btn-ghost" id="id-cancel">取消</button>
+      <button type="button" class="btn btn-danger" id="id-delete">删除身份</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="submit" hidden>
+  <form class="sb" id="sb-form">
+    <div class="sb-head">
+      <h3>投稿到全馆</h3>
+      <button type="button" class="icon-btn" id="sb-close" aria-label="关闭">✕</button>
+    </div>
+    <p class="sb-tip">投稿会直接发布到网站上，<b>所有打开网站的人都能看到</b>。截图里的路人建议发布后在「编辑」里加打码框；署名可以留空。</p>
+    <label>截图（可多选，多张会合成一件可翻页的展品）
+      <input type="file" id="sb-files" accept="image/*" multiple>
+    </label>
+    <div class="sb-files" id="sb-files-list"></div>
+    <div class="sb-grid">
+      <label>标题<input name="title" placeholder="例如：《谁能绷住》"></label>
+      <label>署名<input name="author" placeholder="你的昵称，可留空"></label>
+      <label>隋哥原话<input name="quote" placeholder="照抄截图里的原话"></label>
+      <label>群名<input name="group" placeholder="截图里的群名"></label>
+      <label>身份<select name="identity" id="sb-identity"></select></label>
+      <label>标签（逗号分隔）<input name="tags" placeholder="例如：南航, 佛系"></label>
+    </div>
+    <label>展签解读<textarea name="note" rows="3" placeholder="一句话吐槽，可留空"></textarea></label>
+    <div class="ed-actions">
+      <button type="submit" class="btn btn-primary" id="sb-go">发布到全馆</button>
+      <button type="button" class="btn btn-ghost" id="sb-cancel">取消</button>
+    </div>
+  </form>
+</div>
+
+<div class="dropzone" id="dropzone" hidden><span>松开鼠标，把截图放进馆里</span></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="cloud-config.js"></script>
+<script src="vendor/cloudbase-sdk.js"></script>
+<script src="app.js?v=20261214-4"></script>
+</body>
+</html>
