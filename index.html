@@ -21,9 +21,9 @@
   </nav>
   <div class="nav-actions">
     <button id="btn-mask" class="btn btn-ghost" title="给其他群友的头像和昵称打码">路人打码：开</button>
-    <button id="btn-upload" class="btn">＋ 上传展品</button>
-    <button id="btn-upload-pages" class="btn btn-ghost" title="多张图合成一件展品，展厅里可以翻页">＋ 多图翻页</button>
-    <button id="btn-submit" class="btn btn-primary" title="把展品发布到全馆，所有打开网站的人都能看到">☁ 投稿到全馆</button>
+    <button id="btn-upload" class="btn" title="只存在你自己的浏览器里，别人看不到；每张图各成一件展品">＋ 本机·单图</button>
+    <button id="btn-upload-pages" class="btn btn-ghost" title="只存在你自己的浏览器里，别人看不到；多张图合成一件可翻页的展品">＋ 本机·多图</button>
+    <button id="btn-submit" class="btn btn-primary" title="把展品发布到全馆，所有打开网站的人都能看到">☁ 全馆投稿</button>
     <button id="btn-edit" class="btn btn-ghost">✎ 编辑模式</button>
     <div class="menu">
       <button id="btn-more" class="btn btn-ghost" aria-haspopup="true" aria-expanded="false">⋯</button>
@@ -215,7 +215,7 @@
 <div class="modal" id="submit" hidden>
   <form class="sb" id="sb-form">
     <div class="sb-head">
-      <h3>投稿到全馆</h3>
+      <h3>全馆投稿</h3>
       <button type="button" class="icon-btn" id="sb-close" aria-label="关闭">✕</button>
     </div>
     <p class="sb-tip">投稿会直接发布到网站上，<b>所有打开网站的人都能看到</b>。截图里的路人建议发布后在「编辑」里加打码框；署名可以留空。</p>
@@ -245,6 +245,6 @@
 <script src="data.js"></script>
 <script src="cloud-config.js"></script>
 <script src="vendor/cloudbase-sdk.js"></script>
-<script src="app.js?v=20261214-4"></script>
+<script src="app.js?v=20261214-5"></script>
 </body>
 </html>

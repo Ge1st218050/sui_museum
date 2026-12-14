@@ -1010,8 +1010,8 @@
         '<p class="epi-note">' + esc(state.site.curator || '') + '</p>' +
         '<div class="hero-cta" style="justify-content:flex-start;margin-top:14px">' +
           '<button class="btn" data-act="random">🎲 再抽一件</button>' +
-          '<button class="btn btn-ghost" data-act="upload">＋ 上传展品</button>' +
-          '<button class="btn btn-ghost" data-act="upload-pages">＋ 多图翻页</button>' +
+          '<button class="btn btn-ghost" data-act="upload">＋ 本机·单图</button>' +
+          '<button class="btn btn-ghost" data-act="upload-pages">＋ 本机·多图</button>' +
         '</div>' +
       '</div>';
   }
